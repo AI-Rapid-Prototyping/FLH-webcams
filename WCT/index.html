@@ -301,11 +301,6 @@
               <p class="metric-value" id="availability">--</p>
               <p class="metric-note" id="availabilityNote">Detected vehicles occupying spots out of 17 spaces</p>
             </div>
-            <div class="metric">
-              <p class="metric-label">Average dwell time</p>
-              <p class="metric-value" id="dwell">--</p>
-              <p class="metric-note">Average minutes across tracked vehicles</p>
-            </div>
           </div>
           <div class="error" id="errorBox" role="status" aria-live="polite"></div>
         </aside>
@@ -346,7 +341,6 @@
       lastSyncedNote: document.getElementById("lastSyncedNote"),
       availability: document.getElementById("availability"),
       availabilityNote: document.getElementById("availabilityNote"),
-      dwell: document.getElementById("dwell"),
       feedStatus: document.getElementById("feedStatus"),
       feedTimestamp: document.getElementById("feedTimestamp"),
       feedMessage: document.getElementById("feedMessage"),
@@ -363,11 +357,6 @@
         dateStyle: "medium",
         timeStyle: "short"
       }).format(date);
-    };
-
-    const formatMinutes = (seconds) => {
-      if (seconds == null || Number.isNaN(Number(seconds))) return "--";
-      return `${(Number(seconds) / 60).toFixed(1)} min`;
     };
 
     const getSpaceAvailability = (openSpots) => {
@@ -434,7 +423,6 @@
           ? Math.max(detectedVehicleCount, 0)
           : null;
         const openSpots = occupied == null ? null : Math.max(TOTAL_PARKING_SPACES - occupied, 0);
-        const dwellSeconds = data.average_vehicle_dwell_seconds ?? parseNumberFromFeed(feedText, "average_vehicle_dwell_seconds");
 
         els.lastSynced.textContent = formatLocal(timestamp);
         els.lastSyncedNote.textContent = timestamp ? "Sourced from the latest published GitHub snapshot" : "Timestamp unavailable";
@@ -442,7 +430,6 @@
         els.availabilityNote.textContent = occupied == null
           ? "Vehicle count unavailable"
           : `${occupied} occupied spots detected out of ${TOTAL_PARKING_SPACES} spaces`;
-        els.dwell.textContent = formatMinutes(dwellSeconds);
 
         updateFeedPreview(feedText);
         els.syncText.textContent = `Updated ${formatLocal(timestamp)}`;
